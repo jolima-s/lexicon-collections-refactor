@@ -1,8 +1,9 @@
 ﻿using System.Collections;
+using LexiconCollectionsRefactor.Interfaces;
 
 namespace LexiconCollectionsRefactor.Entities
 {
-    public class Garage<T> : IEnumerable<T> where T : Vehicle
+    public class Garage<T> : IEnumerable<T>, IGarage<T> where T : Vehicle
     {
         private readonly T?[] _vehicles;
         public string Name { get; }
@@ -18,5 +19,14 @@ namespace LexiconCollectionsRefactor.Entities
 
         public IEnumerator<T> GetEnumerator() => _vehicles.OfType<T>().GetEnumerator();
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+        public bool Add(T vehicle)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool Remove(string registrationNumber) { throw new NotImplementedException(); }
+
+        public T? Find(string registrationNumber) { throw new NotImplementedException(); }
     }
 }
