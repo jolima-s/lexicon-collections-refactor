@@ -6,39 +6,40 @@ namespace LexiconCollectionsRefactor.Services
     public class GarageHandler : IGarageHandler<Vehicle>
     {
         private Garage<Vehicle>? _garage;
-        private FileRepository<Vehicle> _fileRepository = new FileRepository<Vehicle>();
+        private IRepository<Vehicle> _repository = new FileRepository<Vehicle>();
 
-        void IGarageHandler<Vehicle>.Create(string name, int capacity) 
+        public void Create(string name, int capacity) 
             => _garage = new Garage<Vehicle>(name, capacity);
 
-        IEnumerable<Vehicle> IGarageHandler<Vehicle>.Filter()
+        public IEnumerable<Vehicle> GetAll() =>
+            _garage != null ? _garage.ToList() : Enumerable.Empty<Vehicle>();
+
+        public IEnumerable<Vehicle> GetByType(Type type) => 
+            _garage != null ? _garage.Where(v => v.GetType() == type) : Enumerable.Empty<Vehicle>();
+
+        public IEnumerable<Vehicle> Filter()
         {
             throw new NotImplementedException();
         }
 
-        IEnumerable<Vehicle> IGarageHandler<Vehicle>.GetAll()
+        public void Populate()
         {
-            throw new NotImplementedException();
+            if (_garage != null)
+            { 
+                var items = _repository.GetAll();
+                
+                foreach (Vehicle vehicle in items)
+                    _garage.Add(vehicle);
+            }
         }
 
-        IEnumerable<Vehicle> IGarageHandler<Vehicle>.GetByType()
-        {
-            throw new NotImplementedException();
-        }
+        public bool ParkVehicle(Vehicle vehicle) =>
+            _garage != null && _garage.Add(vehicle);
 
-        bool IGarageHandler<Vehicle>.ParkVehicle(Vehicle vehicle)
-        {
-            throw new NotImplementedException();
-        }
+        public bool RemoveVehicle(string registrationNumber) =>
+            _garage != null && _garage.Remove(registrationNumber);
 
-        void IGarageHandler<Vehicle>.Populate()
-        {
-            throw new NotImplementedException();
-        }
-
-        bool IGarageHandler<Vehicle>.RemoveVehicle(string registrationNumber)
-        {
-            throw new NotImplementedException();
-        }
+        public bool Save() =>
+            _garage != null && _repository.Save(_garage.ToList());
     }
 }
