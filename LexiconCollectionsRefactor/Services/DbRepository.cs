@@ -2,16 +2,16 @@
 
 namespace LexiconCollectionsRefactor.Services
 {
-    public class DbRepository<T> : IRepository<T>
+    public class DbRepository<T> : IDbRepository<T>
     {
-        private readonly IEnumerable<T>? _items;
+        private IEnumerable<T>? _items;
 
         public void Add(T item)
         {
             throw new NotImplementedException();
         }
 
-        public T? Find()
+        public T? Find(string id)
         {
             throw new NotImplementedException();
         }
@@ -26,7 +26,7 @@ namespace LexiconCollectionsRefactor.Services
             throw new NotImplementedException();
         }
 
-        public void Save()
+        public bool Save(IEnumerable<T> items)
         {
             throw new NotImplementedException();
         }
