@@ -1,8 +1,16 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.Globalization;
+﻿using LexiconCollectionsRefactor.Entities.Vehicles;
+using LexiconCollectionsRefactor.Helpers;
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace LexiconCollectionsRefactor.Entities
 {
+    [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
+    [JsonDerivedType(typeof(Car), "car")]
+    [JsonDerivedType(typeof(Motorcycle), "motorcycle")]
+    [JsonDerivedType(typeof(Bus), "bus")]
+    [JsonDerivedType(typeof(Airplane), "airplane")]
+    [JsonDerivedType(typeof(Boat), "boat")]
     public abstract class Vehicle
     {
         [Display(Name = "Registration number")]
@@ -23,7 +31,7 @@ namespace LexiconCollectionsRefactor.Entities
             protected set
             { 
                 field = !string.IsNullOrWhiteSpace(value)
-                    ? CultureInfo.CurrentCulture.TextInfo.ToTitleCase(value.ToLower())
+                    ? value.ToTitleCase()
                     : throw new ArgumentNullException(nameof(value), "Color cannot be null or empty.");
             }
         }
@@ -56,7 +64,7 @@ namespace LexiconCollectionsRefactor.Entities
             protected set
             {
                 field = !string.IsNullOrWhiteSpace(value)
-                    ? CultureInfo.CurrentCulture.TextInfo.ToTitleCase(value.ToLower())
+                    ? value.ToTitleCase()
                     : throw new ArgumentNullException(nameof(value), "Make cannot be null or empty.");
             }
         }
@@ -71,17 +79,5 @@ namespace LexiconCollectionsRefactor.Entities
         }
 
         public abstract override string ToString();
-
-        public enum FuelType
-        {
-            [Display(Name = "Gasoline")]
-            Gasoline,
-            [Display(Name = "Diesel")]
-            Diesel,
-            [Display(Name = "Electricity and gasoline")]
-            Hybrid,
-            [Display(Name = "Electricity")]
-            Electric
-        }
     }
 }

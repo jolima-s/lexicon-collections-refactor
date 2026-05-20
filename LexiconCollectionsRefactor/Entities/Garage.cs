@@ -23,7 +23,7 @@ namespace LexiconCollectionsRefactor.Entities
 
         public bool Add(T vehicle)
         {
-            if (VehicleCount() >= Capacity) 
+            if (VehicleCount() >= Capacity || Find(vehicle.RegistrationNumber) != null) 
                 return false;
 
             int index = Array.FindIndex(_vehicles, v => v == null);
@@ -37,7 +37,7 @@ namespace LexiconCollectionsRefactor.Entities
 
         public bool Remove(string registrationNumber)
         {
-            int index = Array.FindIndex(_vehicles, v => v != null && v.RegistrationNumber == registrationNumber);
+            int index = Array.FindIndex(_vehicles, v => v != null && v.RegistrationNumber == registrationNumber.ToUpper());
             if (index >= 0)
             {
                 _vehicles[index] = null;
@@ -48,7 +48,7 @@ namespace LexiconCollectionsRefactor.Entities
 
         public T? Find(string registrationNumber) 
         {
-            return _vehicles.SingleOrDefault(v => v != null && v.RegistrationNumber == registrationNumber);
+            return _vehicles.SingleOrDefault(v => v != null && v.RegistrationNumber == registrationNumber.ToUpper());
         }
     }
 }

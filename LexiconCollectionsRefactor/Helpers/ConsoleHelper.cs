@@ -27,7 +27,7 @@
         }
 
         // Displays a selection of options, that the user can toggle between using the keyboard. Returns the value of the selected field when the user presses Enter
-        public static T KeyboardConsolSelection<T>(string title, List<(string label, T value)> options, Directions direction = Directions.row)
+        public static T KeyboardConsoleSelection<T>(string title, List<(string label, T value)> options, Directions direction = Directions.row)
         {
             if (options == null || options.Count == 0)
                 throw new ArgumentException("Options cannot be empty.");
@@ -35,6 +35,7 @@
             bool userSelected = false;
             int activeIdx = 0;
 
+            InsertSpace();
             Console.WriteLine(title);
             Console.CursorVisible = false;
 
@@ -81,7 +82,7 @@
 
             } while (!userSelected);
 
-
+            InsertSpace();
             Console.CursorVisible = true;
             return options[activeIdx].value;
 
@@ -89,26 +90,46 @@
 
         public static bool YesNoUserSelection(string question)
         {
-            return KeyboardConsolSelection(question, [(label: " YES ", value: true), (label: " NO ", value: false)]);
+            return KeyboardConsoleSelection(question, [(label: " YES ", value: true), (label: " NO ", value: false)]);
         }
 
-        public static void GoBackOrCloseApp(Action closeApp, Action? returnToMainMenu = null)
+        public static void GoBack()
         {
-            Console.WriteLine("\n===== Your action is completed ======");
-            bool userWantsToGoToMainMenu = KeyboardConsolSelection("\nDo you want to go back to main menu? Or close the app?", [(label: " Main Menu ", value: true), (label: " Close App ", value: false)]);
-
-            if (userWantsToGoToMainMenu)
-            {
-                if (returnToMainMenu != null)
-                {
-                    returnToMainMenu();
-                }
-            }
-            else
-            {
-                closeApp();
-            }
-
+            if (KeyboardConsoleSelection("", [(label: " Go back ", value: true)]))
+                Console.Clear();
         }
+
+        public static string GetUserInput(string prompt)
+        {
+            Console.Write($"{prompt} ");
+            return Console.ReadLine() ?? string.Empty;
+        }
+
+        public static void Message(string message, MessageType messageType)
+        {
+            switch (messageType)
+            {
+                case MessageType.Error:
+                    Console.BackgroundColor = ConsoleColor.Red;
+                    break;
+                case MessageType.Success:
+                    Console.BackgroundColor = ConsoleColor.Green;
+                    break;
+            }
+
+            Console.ForegroundColor = ConsoleColor.Black;
+            InsertSpace();
+            Console.WriteLine(message);
+            InsertSpace();
+            Console.ResetColor();
+        }
+
+        public enum MessageType
+        {
+            Error,
+            Success
+        }
+
+        public static void InsertSpace() => Console.WriteLine();
     }
 }

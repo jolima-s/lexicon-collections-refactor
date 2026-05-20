@@ -10,8 +10,6 @@ namespace LexiconCollectionsRefactor.Entities.Vehicles
         public TransmissionType Transmission { get; }
         [Display(Name = "Drive")]
         public DriveType Drive { get; }
-        [Display(Name = "Fuel")]
-        public FuelType Fuel { get; }
 
         public enum TransmissionType
         {
@@ -31,15 +29,14 @@ namespace LexiconCollectionsRefactor.Entities.Vehicles
             AllWheelDrive
         }
 
-        public Car(string registrationNumber, string color, int wheels, int year, string make, TransmissionType transmission, DriveType drive, FuelType fuel)
+        public Car(string registrationNumber, string color, int wheels, int year, string make, TransmissionType transmission, DriveType drive)
             : base(registrationNumber, color, wheels, year, make)
         {
             Transmission = transmission;
             Drive = drive;
-            Fuel = fuel;
         }
 
         public override string ToString() =>
-            $"{RegistrationNumber} is a {Color.ToLower()} {Wheels} wheel {Transmission.GetDisplayName().ToLower()} {GetType().GetDisplayName().ToLower()} made by {Make} in {Year}. It has {Drive.GetDisplayName().ToLower()} and runs on {Fuel.GetDisplayName().ToLower()}.";
+            $"{RegistrationNumber} is a {Color.ToLower()} {Wheels} wheel {Transmission.GetDisplayName().ToLower()} {GetType().GetDisplayName().ToLower()} made by {Make} in {Year}. It has {Drive.GetDisplayName().ToLower()}.";
     }
 }

@@ -1,0 +1,22 @@
+[
+  {
+    "$type": "car",
+    "Transmission": 1,
+    "Drive": 2,
+    "RegistrationNumber": "ZTF82Z",
+    "Color": "White",
+    "Wheels": 4,
+    "Year": 2020,
+    "Make": "Volvo"
+  },
+  {
+    "$type": "car",
+    "Transmission": 1,
+    "Drive": 1,
+    "RegistrationNumber": "AOJ62A",
+    "Color": "Gray",
+    "Wheels": 4,
+    "Year": 2021,
+    "Make": "Volkswagen"
+  }
+]

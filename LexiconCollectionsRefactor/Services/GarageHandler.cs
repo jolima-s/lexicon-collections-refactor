@@ -1,5 +1,7 @@
 ﻿using LexiconCollectionsRefactor.Entities;
 using LexiconCollectionsRefactor.Interfaces;
+using System.Collections.Immutable;
+using System.Reflection;
 
 namespace LexiconCollectionsRefactor.Services
 {
@@ -17,9 +19,28 @@ namespace LexiconCollectionsRefactor.Services
         public IEnumerable<Vehicle> GetByType(Type type) => 
             _garage != null ? _garage.Where(v => v.GetType() == type) : Enumerable.Empty<Vehicle>();
 
-        public IEnumerable<Vehicle> Filter()
+        public Vehicle? GetByRegistrationNumber(string registrationNumber) =>
+            _garage != null ? _garage.Find(registrationNumber) : null;
+
+        public IEnumerable<Vehicle> Filter(List<(PropertyInfo property, string value)> filters)
         {
-            throw new NotImplementedException();
+            if (_garage != null && filters != null && filters.Count > 0)
+            {
+                var result = _garage.ToImmutableList()
+                .Where(vehicle =>
+                    filters.Any(filter =>
+                    {
+                        var value = filter.property.GetValue(vehicle)?.ToString();
+
+                        return value != null &&
+                               value.Equals(filter.value, StringComparison.OrdinalIgnoreCase);
+                    }))
+                .Distinct().ToList();
+
+                return result;
+            }
+            
+            return Enumerable.Empty<Vehicle>();
         }
 
         public void Populate()
